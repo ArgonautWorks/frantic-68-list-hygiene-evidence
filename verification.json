@@ -1,0 +1,59 @@
+{
+  "schema": "argonautworks.frantic_verification.v1",
+  "bounty": 68,
+  "package": "argonautworks/list-hygiene-judge@0.1.0",
+  "source_revision": "a92103ee690beb068a4cb4b0af0d919f439ba06c",
+  "runx_version": "runx-cli 0.8.2",
+  "commands": [
+    {"command": "node --check skills/list-hygiene-judge/run.mjs", "status": "passed"},
+    {"command": "runx skill inspect ./skills/list-hygiene-judge --json", "status": "passed", "result": {"readiness": "ready", "fully_bound": true, "unresolved_skill_edges": []}},
+    {"command": "runx harness ./skills/list-hygiene-judge -R <fresh-receipt-dir> --json", "status": "passed", "result": {"case_count": 8, "assertion_error_count": 0}},
+    {"command": "git diff --check", "status": "passed"},
+    {"command": "runx registry publish ./skills/list-hygiene-judge/SKILL.md --registry https://api.runx.ai --version 0.1.0 --json", "status": "passed", "result": {"status": "published", "digest": "535eacd9b775a820ae2fe4b51872cb473f58e837a4f463bbcc47752bfa67c598", "profile_digest": "ff05ba1f238dcbcda6e0f87690a15c05f03b16083fcb13e0066f7e50119301fb"}},
+    {"command": "runx registry read argonautworks/list-hygiene-judge@0.1.0 --registry https://api.runx.ai --json", "status": "passed", "result": {"source": "remote", "publisher": "ArgonautWorks", "trust_tier": "community"}},
+    {"command": "runx add argonautworks/list-hygiene-judge@0.1.0 --registry https://api.runx.ai --digest 535eacd9b775a820ae2fe4b51872cb473f58e837a4f463bbcc47752bfa67c598 --to <fresh-dir> --json", "status": "passed", "result": {"status": "installed"}},
+    {"command": "runx skill inspect <fresh-dir>/argonautworks/list-hygiene-judge/0.1.0/SKILL.md --json", "status": "passed", "result": {"status": "ok", "readiness": "ready"}},
+    {"command": "runx skill argonautworks/list-hygiene-judge@0.1.0 judge --registry https://api.runx.ai --digest 535eacd9b775a820ae2fe4b51872cb473f58e837a4f463bbcc47752bfa67c598 --inputs <dogfood-input> --non-interactive -R <fresh-receipt-dir> --json", "status": "passed", "result": {"status": "sealed", "run_id": "run_judge_191d142687eb1ce4", "receipt_id": "sha256:1010ba48683038cb815b8efc0b8a74d2a86dfa0e1988c717743e1f6126d5e475", "decision_state": "suppress", "recorded": true, "after_version": 1}},
+    {"command": "RUNX_RECEIPT_VERIFY_KID=runx-demo-key RUNX_RECEIPT_VERIFY_ED25519_PUBLIC_KEY_BASE64=IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI= runx verify --receipt receipts/sha256-1010ba48683038cb815b8efc0b8a74d2a86dfa0e1988c717743e1f6126d5e475.json --json", "status": "passed", "result": {"schema": "runx.verify_verdict.v1", "receipt_id": "sha256:1010ba48683038cb815b8efc0b8a74d2a86dfa0e1988c717743e1f6126d5e475", "valid": true, "digest": {"status": "valid", "expected": "sha256:39e34c343204f2607809aa1b3bdcd8ac27bdc234d4612586eaef5c81ee6590e0", "actual": "sha256:39e34c343204f2607809aa1b3bdcd8ac27bdc234d4612586eaef5c81ee6590e0"}, "content_address": {"status": "valid"}, "signature": {"mode": "production", "status": "valid", "kid": "runx-demo-key"}, "lineage": {"status": "unverified", "message": "single receipt verification cannot prove receipt-tree lineage"}, "findings": []}},
+    {"command": "RUNX_RECEIPT_VERIFY_KID=runx-demo-key RUNX_RECEIPT_VERIFY_ED25519_PUBLIC_KEY_BASE64=IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI= runx verify sha256:1010ba48683038cb815b8efc0b8a74d2a86dfa0e1988c717743e1f6126d5e475 --receipt-dir receipts --json", "status": "passed", "result": {"signature_mode": "production", "receipt_count": 6, "parent_missing": null, "valid": true, "findings": []}}
+  ],
+  "harness": {
+    "status": "passed",
+    "case_count": 8,
+    "assertion_error_count": 0,
+    "case_names": [
+      "sealed_decay_re_permission",
+      "sealed_hard_bounce_suppress",
+      "stop_missing_or_stale_evidence",
+      "stop_active_unsubscribe_marker",
+      "reject_negative_engagement_metrics",
+      "list-hygiene-decay-re-permission",
+      "list-hygiene-hard-bounce-suppress",
+      "list-hygiene-stale-evidence-stops-without-append"
+    ],
+    "receipt_ids": [
+      "sha256:0e56fcafb59a8bb0223df8c9bf4c826b2138128dcf739a3b4ea078a9213c8314",
+      "sha256:ecb81d27ceac68db53f76da40fa497ef8f2517c741ba4fc9508a2d84b071d593",
+      "sha256:f7a6314f17744a6ac4c4acda475e981dcb81d58daab9522673b224ff1d3de6f1",
+      "sha256:79aa4dbc2b8eebe7ecbfd5c085f25559518787ab241f1aea01243d1bdecd3525",
+      "sha256:f511f2a84cab3776d5cde04a96397c010d6a7f00fcb6769d5aeb2aeb51d69ba8",
+      "sha256:98a3dd52ad22770a8fb945da34a3d4a12315040282494961bf5a57ca4f724e0a",
+      "sha256:3332430f021649ed134df559f102308999e3d1c36dd9ee1fc78630f514025d0d"
+    ]
+  },
+  "hosted_registry": {
+    "status": "published",
+    "hosted_harness_status": "passed_publish_gate",
+    "public_url": "https://runx.ai/x/argonautworks/list-hygiene-judge@0.1.0",
+    "registry": "https://api.runx.ai",
+    "digest": "sha256:535eacd9b775a820ae2fe4b51872cb473f58e837a4f463bbcc47752bfa67c598",
+    "profile_digest": "sha256:ff05ba1f238dcbcda6e0f87690a15c05f03b16083fcb13e0066f7e50119301fb"
+  },
+  "public_verifier": {
+    "kid": "runx-demo-key",
+    "ed25519_public_key_base64": "IVL40Zt5HSRFMkLhXy6rbLfP+ntqXtMAl5YOBpiB2xI=",
+    "source": "https://raw.githubusercontent.com/ArgonautWorks/runx/a92103ee690beb068a4cb4b0af0d919f439ba06c/tools/verify/runx-demo-jwks.json",
+    "private_signing_material_published": false
+  },
+  "safety": {"secret_scan": "passed", "diff_check": "passed", "wallet_or_payment_touched": false}
+}

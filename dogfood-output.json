@@ -1,0 +1,48 @@
+{
+  "schema": "runx.skill_run.evidence.v1",
+  "captured_at": "2026-08-04T09:54:22.437Z",
+  "package": "argonautworks/list-hygiene-judge@0.1.0",
+  "source_revision": "a92103ee690beb068a4cb4b0af0d919f439ba06c",
+  "registry_provenance": {
+    "digest": "sha256:535eacd9b775a820ae2fe4b51872cb473f58e837a4f463bbcc47752bfa67c598",
+    "profile_digest": "sha256:ff05ba1f238dcbcda6e0f87690a15c05f03b16083fcb13e0066f7e50119301fb",
+    "registry_key_id": "runx-registry-ed25519-v1",
+    "registry_source": "remote https://api.runx.ai",
+    "skill_id": "argonautworks/list-hygiene-judge",
+    "trust_state": "trusted",
+    "trust_tier": "community",
+    "version": "0.1.0"
+  },
+  "status": "sealed",
+  "run_id": "run_judge_191d142687eb1ce4",
+  "receipt_id": "sha256:1010ba48683038cb815b8efc0b8a74d2a86dfa0e1988c717743e1f6126d5e475",
+  "result": {
+    "decision": {"state": "suppress", "reason": "verified hard-bounce evidence requires suppression"},
+    "recorded_transition": {
+      "recorded": true,
+      "state": "suppress",
+      "aggregate_id": "contact:frantic-68:production-dogfood-a92103ee",
+      "data_source_ref": "local://frantic-68/production-dogfood-a92103ee",
+      "resource": "contact_consent_events",
+      "idempotency_key": "contact:frantic-68:production-dogfood-a92103ee:consent:v1",
+      "before_version": 0,
+      "after_version": 1,
+      "event_type": "list_hygiene.consent_transitioned",
+      "projection_digest": "sha256:de70541ba29fe536560d49597020bbc0ecccb7bf91c1c10b5cfee6d65497e0a6"
+    },
+    "escalation": null,
+    "downstream_send": {"skill": "send-as", "status": "not_run", "requirement": "read the recorded consent state at send time and refuse suppressed contacts"}
+  },
+  "data_operations": {
+    "read_contact": {"operation": "read_projection", "provider": "sqlite-event-store", "before_version": 0, "after_version": 0, "status": "read"},
+    "append_transition": {"operation": "append_event", "provider": "sqlite-event-store", "before_version": 0, "after_version": 1, "status": "committed", "event_digest": "sha256:be7ebcb2952e6e857750379fdbed9dfab9bb8c5ffb59652d4b72269de6d8094a"},
+    "readback": {"operation": "read_projection", "provider": "sqlite-event-store", "before_version": 1, "after_version": 1, "status": "read", "last_event_type": "list_hygiene.consent_transitioned", "projection_digest": "sha256:de70541ba29fe536560d49597020bbc0ecccb7bf91c1c10b5cfee6d65497e0a6"}
+  },
+  "trace": [
+    {"step_id": "read_contact", "status": "success", "receipt_id": "sha256:d27894f9ced0ca3562ac674cc32214b6dba3f3342e8a09d37614485bd5893a7e"},
+    {"step_id": "decide", "status": "success", "receipt_id": "sha256:95ec40457f571e9b7d5c768ef341d9f649a99014273326075da725d3d8f1a95a"},
+    {"step_id": "append_transition", "status": "success", "receipt_id": "sha256:5975822204b517271d75dcd06087bb2adc5fd66257645b6cf7a2c6804b894721"},
+    {"step_id": "readback", "status": "success", "receipt_id": "sha256:33aaa74789b731a325af5fa98aa8dae44c2667c9cff6c71b3f72a4536e45aa70"},
+    {"step_id": "finalize", "status": "success", "receipt_id": "sha256:62092402cf1fb76a2e8b201a44878ccf8631555f578bff8593cfccb3f019b316"}
+  ]
+}
